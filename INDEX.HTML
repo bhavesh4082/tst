@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="main-header">
+  <div class="header-container">
+    <h1>Parking Management System</h1>
+    <nav class="nav-links" aria-label="Sections">
+      <button type="button" class="nav-btn active" data-view="home">Home</button>
+      <button type="button" class="nav-btn" data-view="dashboard">Dashboard</button>
+      <button type="button" class="nav-btn" data-view="entry">Vehicle Entry</button>
+      <button type="button" class="nav-btn" data-view="exit">Vehicle Exit</button>
+      <button type="button" class="nav-btn" data-view="records">Records</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main-container">
+  <div id="alert" class="alert-box hidden" role="status"></div>
+
+  <!-- Home -->
+  <section id="view-home">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="hero-kicker">Slots P1 to P20</p>
+        <h2>Parking, managed slot by slot.</h2>
+        <p class="hero-lead">Register arrivals, see which of the 20 slots are free, and bill every departure by the hour.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-cta" data-go="dashboard">Open Application</button>
+          <button type="button" class="btn btn-ghost" data-go="entry">Park a Vehicle</button>
+        </div>
+      </div>
+      <div class="panel hero-live">
+        <h2>Right now</h2>
+        <div class="live-count"><span id="home-free">0</span> <span class="live-of">of 20 slots free</span></div>
+        <div class="live-strip" id="home-strip" aria-hidden="true"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="box-green"></span> Available</span>
+          <span class="legend-item"><span class="box-red"></span> Occupied</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-cards home-cards">
+      <div class="card">
+        <h3>Vehicle Entry</h3>
+        <p>Log the vehicle number, type and driver. The entry time is stamped for you.</p>
+        <button type="button" class="btn btn-primary btn-small" data-go="entry">Register a vehicle</button>
+      </div>
+      <div class="card">
+        <h3>Vehicle Exit</h3>
+        <p>Look up a vehicle, see the bill, collect payment and free the slot.</p>
+        <button type="button" class="btn btn-primary btn-small" data-go="exit">Check out a vehicle</button>
+      </div>
+      <div class="card">
+        <h3>Records</h3>
+        <p>Every vehicle that has parked, with entry and exit times and the fee paid.</p>
+        <button type="button" class="btn btn-primary btn-small" data-go="records">View records</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Parking rates</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Vehicle type</th><th class="num">Per hour</th></tr></thead>
+          <tbody>
+            <tr><td>Two-wheeler</td><td class="num">₹10</td></tr>
+            <tr><td>Car</td><td class="num">₹20</td></tr>
+            <tr><td>Truck / Bus</td><td class="num">₹40</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rate-line">Each started hour is charged, with a one hour minimum.</p>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="view-dashboard" class="hidden">
+    <div id="sample-note" class="alert-box alert-info hidden">
+      Sample vehicles are loaded so you can try the app. Remove them with "Clear all records" on the Records page.
+    </div>
+    <div class="summary-cards">
+      <div class="card"><h3>Total Slots</h3><div class="stat-number" id="stat-total">20</div></div>
+      <div class="card card-available"><h3>Available</h3><div class="stat-number" id="stat-available">0</div></div>
+      <div class="card card-occupied"><h3>Occupied</h3><div class="stat-number" id="stat-occupied">0</div></div>
+      <div class="card"><h3>Collected Today</h3><div class="stat-number" id="stat-collected">₹0</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Parking Slots (P1 to P20)</h2>
+        <div class="legend">
+          <span class="legend-item"><span class="box-green"></span> Available</span>
+          <span class="legend-item"><span class="box-red"></span> Occupied</span>
+        </div>
+      </div>
+      <p class="form-note">Select a red slot to check that vehicle out.</p>
+      <div class="slots-grid" id="slots-grid"></div>
+    </div>
+  </section>
+
+  <!-- Vehicle Entry -->
+  <section id="view-entry" class="hidden">
+    <div class="panel form-panel">
+      <h2>Vehicle Entry</h2>
+      <p class="form-note">Register an arriving vehicle. Entry time is recorded automatically.</p>
+      <form id="entry-form" novalidate>
+        <div class="form-group">
+          <label for="plate">Vehicle number</label>
+          <input id="plate" type="text" placeholder="e.g. RJ14 AB 1234" maxlength="13" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="vtype">Vehicle type</label>
+          <select id="vtype">
+            <option value="Two-wheeler">Two-wheeler (₹10 per hour)</option>
+            <option value="Car" selected>Car (₹20 per hour)</option>
+            <option value="Truck / Bus">Truck / Bus (₹40 per hour)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="owner">Driver or owner name</label>
+          <input id="owner" type="text" placeholder="e.g. Ramesh Choudhary" maxlength="40" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="slot">Parking slot</label>
+          <select id="slot"></select>
+        </div>
+        <div class="form-group">
+          <label for="paymode">Payment mode</label>
+          <select id="paymode">
+            <option value="Cash" selected>Cash</option>
+            <option value="Online">Online (QR code)</option>
+          </select>
+        </div>
+        <div id="entry-qr" class="qr-wrap hidden"></div>
+        <button type="submit" class="btn btn-primary">Park Vehicle</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Vehicle Exit -->
+  <section id="view-exit" class="hidden">
+    <div class="panel form-panel">
+      <h2>Vehicle Exit and Billing</h2>
+      <p class="form-note">Enter the vehicle number to see the bill. Time is charged per started hour, with a one hour minimum.</p>
+      <div class="form-group">
+        <label for="exit-plate">Vehicle number</label>
+        <div class="inline-input">
+          <input id="exit-plate" type="text" placeholder="e.g. RJ14 AB 1234" maxlength="13" autocomplete="off">
+          <button type="button" id="exit-find" class="btn btn-primary">Find Vehicle</button>
+        </div>
+      </div>
+      <div id="ticket" class="ticket-box hidden">
+        <h3>Parking Bill</h3>
+        <div class="table-wrapper">
+          <table class="bill-table">
+            <tbody id="bill-body"></tbody>
+          </table>
+        </div>
+        <div id="bill-qr" class="qr-wrap hidden" style="margin-top:15px"></div>
+        <div class="bill-actions">
+          <button type="button" id="exit-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="exit-confirm" class="btn btn-danger">Collect Payment and Release Slot</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Records -->
+  <section id="view-records" class="hidden">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Parking Records</h2>
+        <div class="panel-actions">
+          <div class="search-bar">
+            <input id="search" type="text" placeholder="Search number, name or slot" aria-label="Search records">
+          </div>
+          <button type="button" id="clear-all" class="btn btn-danger btn-small">Clear all records</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Vehicle</th><th>Type</th><th>Owner</th><th>Slot</th>
+              <th>Entry</th><th>Exit</th><th>Duration</th><th class="num">Fee</th><th>Payment</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="main-footer">Parking Management System · 20 slots · Two-wheeler ₹10, Car ₹20, Truck / Bus ₹40 per hour</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

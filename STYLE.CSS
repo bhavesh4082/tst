@@ -1,0 +1,453 @@
+/* ===== Parking Management System - style.css ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #222222;
+    line-height: 1.5;
+}
+
+/* Header & Navigation */
+.main-header {
+    background-color: #1e56a0;
+    color: #ffffff;
+    padding: 15px 20px;
+    border-bottom: 3px solid #163172;
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.main-header h1 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-btn {
+    background-color: #163172;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background-color: #ffffff;
+    color: #163172;
+    font-weight: bold;
+}
+
+/* Main Layout Container */
+.main-container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 15px;
+    min-height: 78vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Summary Statistics Cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-top: 4px solid #1e56a0;
+    padding: 16px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.card-available {
+    border-top-color: #28a745;
+}
+
+.card-occupied {
+    border-top-color: #dc3545;
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #555555;
+    margin-bottom: 8px;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #111111;
+}
+
+/* Panels */
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.form-panel {
+    max-width: 650px;
+    margin: 0 auto 20px auto;
+}
+
+.panel h2 {
+    font-size: 18px;
+    color: #1e56a0;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+.panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+.panel-header h2 {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.box-green, .box-red {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    border: 1px solid #333;
+}
+
+.box-green { background-color: #28a745; }
+.box-red { background-color: #dc3545; }
+
+/* 20 Parking Slots Grid (P1 - P20) */
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 12px;
+}
+
+.slot-box {
+    border: 2px solid #222222;
+    padding: 12px 8px;
+    text-align: center;
+    border-radius: 4px;
+    color: #ffffff;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.slot-available {
+    background-color: #28a745;
+}
+
+.slot-occupied {
+    background-color: #dc3545;
+    cursor: pointer;
+}
+
+.slot-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.slot-status {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.slot-vehicle {
+    font-size: 12px;
+    margin-top: 4px;
+    background-color: rgba(0, 0, 0, 0.25);
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+/* Forms & Buttons */
+.form-note {
+    font-size: 14px;
+    color: #555555;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #aaaaaa;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.inline-input {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #1e56a0;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #163172;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #b02a37;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #ffffff;
+}
+
+.btn-small {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* Tables */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+table th, table td {
+    border: 1px solid #cccccc;
+    padding: 9px 10px;
+    text-align: left;
+}
+
+table th {
+    background-color: #e9ecef;
+    color: #222222;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Ticket / Bill Box */
+.ticket-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #1e56a0;
+    background-color: #f8fbff;
+    border-radius: 4px;
+}
+
+.ticket-box h3 {
+    color: #1e56a0;
+    margin-bottom: 10px;
+}
+
+.bill-table th {
+    width: 45%;
+    background-color: #eef3f9;
+}
+
+.total-row th, .total-row td {
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #fff3cd;
+}
+
+.bill-actions {
+    margin-top: 15px;
+    text-align: right;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    gap: 8px;
+}
+
+.search-bar input {
+    padding: 7px 10px;
+    border: 1px solid #aaaaaa;
+    border-radius: 3px;
+}
+
+/* Status Alerts */
+.alert-box {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Footer */
+.main-footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    color: #555555;
+    border-top: 1px solid #cccccc;
+    background-color: #ffffff;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .inline-input, .search-bar {
+        flex-direction: column;
+    }
+}
+/* ===== Small additions so the page works on phones ===== */
+.main-header { padding-left: 0; padding-right: 0; }
+.header-container,
+.main-container,
+.main-footer {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.nav-btn, .btn, .form-group input, .form-group select, .search-bar input { font-family: inherit; }
+.inline-input input, .search-bar input { flex: 1; min-width: 0; }
+.slot-occupied:hover { filter: brightness(0.93); }
+.nav-btn:focus-visible, .btn:focus-visible, .slot-box:focus-visible,
+input:focus-visible, select:focus-visible { outline: 3px solid #ffc107; outline-offset: 2px; }
+.alert-info { background-color: #e7f1ff; color: #084298; border: 1px solid #b6d4fe; }
+.records-table { min-width: 940px; }
+.qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border: 2px dashed #1e56a0; border-radius: 4px; background-color: #f8fbff; margin-bottom: 15px; text-align: center; }
+.qr-box { background-color: #ffffff; padding: 10px; border: 1px solid #cccccc; border-radius: 3px; line-height: 0; }
+.qr-box img { width: 230px; max-width: 100%; height: auto; display: block; }
+.qr-tag { font-size: 14px; font-weight: bold; color: #163172; }
+.qr-cap { font-size: 13px; color: #555555; max-width: 38ch; }
+.st-in { color: #b02a37; font-weight: bold; }
+.st-out { color: #155724; font-weight: bold; }
+.rate-line { font-size: 13px; color: #555555; margin-top: 4px; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ===== Home page ===== */
+.hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    align-items: center;
+    background-color: #1e56a0;
+    border-bottom: 4px solid #163172;
+    border-radius: 4px;
+    padding: 32px 28px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+.hero-text { min-width: 0; }
+.hero-kicker { font-size: 13px; font-weight: bold; letter-spacing: 0.08em; text-transform: uppercase; color: #c9dcf5; }
+.hero-text h2 { font-size: 36px; line-height: 1.15; margin: 8px 0 14px; text-wrap: balance; }
+.hero-lead { font-size: 16px; max-width: 46ch; margin-bottom: 22px; color: #e6eefa; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-cta { background-color: #ffffff; color: #163172; padding: 12px 22px; font-size: 16px; }
+.btn-cta:hover { background-color: #e9ecef; }
+.btn-ghost { background-color: transparent; color: #ffffff; border: 1px solid #ffffff; padding: 12px 18px; font-size: 16px; }
+.btn-ghost:hover { background-color: rgba(255, 255, 255, 0.15); }
+.hero-live { margin-bottom: 0; color: #222222; min-width: 0; }
+.live-count { font-size: 44px; font-weight: bold; line-height: 1.1; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.live-of { font-size: 15px; font-weight: normal; color: #555555; }
+.live-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.strip-cell { border: 2px solid #222222; border-radius: 3px; color: #ffffff; font-size: 12px; font-weight: bold; text-align: center; padding: 7px 0; }
+.cell-free { background-color: #28a745; }
+.cell-busy { background-color: #dc3545; }
+.home-cards .card { text-align: left; }
+.home-cards .card p { font-size: 14px; color: #555555; margin-bottom: 14px; }
+@media (max-width: 600px) { .hero { padding: 24px 18px; } .hero-text h2 { font-size: 30px; } }
